@@ -37,6 +37,7 @@ ENV SUPERVISOR_PHP_USER="erugo"
 # Enable community repository for PHP packages
 RUN echo "http://dl-cdn.alpinelinux.org/alpine/v3.24/community" >> /etc/apk/repositories
 
+
 # Install production requirements
 RUN apk add --no-cache \
     curl \

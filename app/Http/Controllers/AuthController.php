@@ -53,7 +53,7 @@ class AuthController extends Controller
             Auth::logout();
             return response()->json([
                 'status' => 'error',
-                'message' => 'Account is disabled'
+                'message' => 'Account is not active'
             ], 403);
         }
 
@@ -85,7 +85,7 @@ class AuthController extends Controller
         if (!$user->active) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Account is disabled'
+                'message' => 'Account is not active'
             ], 403);
         }
 

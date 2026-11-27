@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Setting;
+use App\Settings\SettingAccess;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
@@ -98,7 +99,7 @@ class SettingsController extends Controller
             ], 404);
         }
 
-        if ($this->groupRequiresAdmin($setting->group) && !Auth::user()?->admin) {
+        if (!SettingAccess::canRead(Auth::user(), $setting->key)) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Forbidden',
@@ -138,7 +139,7 @@ class SettingsController extends Controller
             $query->where('group', $group);
         }
 
-        $settings = $query->get();
+        $settings = SettingAccess::filterReadable(Auth::user(), $query->get());
 
         return response()->json([
             'status' => 'success',
