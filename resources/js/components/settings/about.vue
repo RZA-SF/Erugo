@@ -25,12 +25,14 @@ import iosAppIcon from '../../assets/ios-app/erugo-ios-icon.png'
 import iosMockupUpload from '../../assets/ios-app/ios-mockup-upload.png'
 
 const version = ref('unknown')
+const appApiEnabled = ref(false)
 const systemInfo = ref(null)
 const loading = ref(true)
 
 onMounted(async () => {
   const data = domData()
   version.value = data.version || 'unknown'
+  appApiEnabled.value = data.app_api_enabled || false
 
   // Only fetch system info for admins
   if (store.isAdmin()) {
@@ -159,7 +161,7 @@ const OpenExternalLink = (url) => {
         </section>
 
         <!-- iOS companion app -->
-        <section class="sp-card about-companion">
+        <section class="sp-card about-companion" v-if="appApiEnabled">
           <div class="companion-top">
             <div class="companion-text">
               <div class="companion-eyebrow">
