@@ -27,6 +27,10 @@ echo "================================================"
 export APP_URL=/
 export ASSET_URL=/
 
+# App API is disabled by default in this web-only build.
+# Set APP_API_ENABLED=true in your docker run -e or compose env to enable it.
+export APP_API_ENABLED="${APP_API_ENABLED:-false}"
+
 # APP_VERSION comes from the VERSION build argument and is shown exactly as
 # built. Release builds pass the tag without its leading "v".
 export APP_VERSION="${APP_VERSION:-unknown}"

@@ -10,12 +10,14 @@ import iosAppIcon from '../../assets/ios-app/erugo-ios-icon.png'
 import iosMockupUpload from '../../assets/ios-app/ios-mockup-upload.png'
 
 const version = ref('unknown')
+const appApiEnabled = ref(false)
 const systemInfo = ref(null)
 const loading = ref(true)
 
 onMounted(async () => {
   const data = domData()
   version.value = data.version || 'unknown'
+  appApiEnabled.value = data.app_api_enabled || false
   
   // Only fetch system info for admins
   if (store.isAdmin()) {
@@ -108,7 +110,7 @@ const OpenExternalLink = (url) => {
                   </div>
                 </div>
 
-                <div class="ios-app-section">
+                <div class="ios-app-section" v-if="appApiEnabled">
                   <div class="ios-app-header">
                     <div class="ios-app-icon">
                       <img :src="iosAppIcon" alt="Erugo iOS App" />

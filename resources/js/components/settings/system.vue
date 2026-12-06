@@ -36,6 +36,7 @@ import {
   getProxyStatus
 } from '../../api'
 import HelpTip from '../helpTip.vue'
+import { domData } from '../../domData'
 
 import { useToast } from 'vue-toastification'
 import { sanitizeSvg } from '../../lib/sanitize'
@@ -55,6 +56,7 @@ const toast = useToast()
 const confirmDialog = useConfirmDialog()
 const onLocalhost = ref(false)
 const proxyStatus = ref(null)
+const appApiEnabled = ref(domData().app_api_enabled || false)
 
 const settings = ref({
   application_name: '',
@@ -612,7 +614,7 @@ const handleDeleteAuthProvider = async (id) => {
               {{ $t('settings.system.backups.title') }}
             </a>
           </li>
-          <li>
+          <li v-if="appApiEnabled">
             <a href="#" @click.prevent="handleNavItemClicked('licence')">
               <Key />
               {{ $t('settings.system.licence.title') }}
@@ -1409,7 +1411,7 @@ const handleDeleteAuthProvider = async (id) => {
           </div>
         </div>
 
-        <div class="row mb-5">
+        <div class="row mb-5" v-if="appApiEnabled">
           <div class="col-12 col-md-6 pe-0 ps-0 ps-md-3">
             <div class="setting-group" id="licence">
               <div class="setting-group-header">

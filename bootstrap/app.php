@@ -17,11 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
-            // Register App API routes at /api/app/v1
-            Route::middleware('api')
-                ->prefix('api/app/v1')
-                ->namespace('App\Http\Controllers\Api\App')
-                ->group(base_path('routes/api_app.php'));
+            // Register App API routes at /api/app/v1 — disabled by default in web-only builds
+            if (env('APP_API_ENABLED', false)) {
+                Route::middleware('api')
+                    ->prefix('api/app/v1')
+                    ->namespace('App\Http\Controllers\Api\App')
+                    ->group(base_path('routes/api_app.php'));
+            }
         },
     )
     ->withMiddleware(function (Middleware $middleware) {

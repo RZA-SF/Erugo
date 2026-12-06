@@ -51,6 +51,9 @@ if (! function_exists('getSettings')) {
         // Lets the frontend hide live shares when ERUGO_LIVESHARES is off
         $indexedSettings['liveshares_available'] = Liveshares::available();
 
+        // Lets the frontend hide app-API-related UI when APP_API_ENABLED is off
+        $indexedSettings['app_api_enabled'] = (bool) env('APP_API_ENABLED', false);
+
         return $indexedSettings;
     }
 }
