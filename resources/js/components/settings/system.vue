@@ -36,6 +36,7 @@ import {
   getProxyStatus
 } from '../../api'
 import HelpTip from '../helpTip.vue'
+import { domData } from '../../domData'
 
 import { useToast } from 'vue-toastification'
 import { sanitizeSvg } from '../../lib/sanitize'
@@ -255,6 +256,7 @@ const backupDownloading = ref(null)
 const backupDeleting = ref(null)
 
 const emit = defineEmits(['navItemClicked'])
+const appApiEnabled = ref(domData().app_api_enabled || false)
 
 const sectionTabs = computed(() => [
   { key: 'general', icon: Settings, label: t.value('settings.system.general') },
@@ -263,7 +265,7 @@ const sectionTabs = computed(() => [
   { key: 'smtp', icon: AtSign, label: t.value('settings.system.smtp') },
   { key: 'auth', icon: Fingerprint, label: t.value('settings.system.auth') },
   { key: 'backups', icon: Database, label: t.value('settings.system.backups.title') },
-  { key: 'licence', icon: Key, label: t.value('settings.system.licence.title') }
+  ...(appApiEnabled.value ? [{ key: 'licence', icon: Key, label: t.value('settings.system.licence.title') }] : [])
 ])
 const { activeSection, selectSection } = useSectionTabs('system', sectionTabs)
 
@@ -1360,7 +1362,7 @@ const handleDeleteAuthProvider = async (id) => {
           </div>
         </div>
 
-        <div class="row mb-5 sp-section" v-panel-show="activeSection === 'licence'" data-section="licence" role="tabpanel" id="sp-panel-licence" aria-labelledby="sp-tab-licence">
+        <div class="row mb-5 sp-section" v-if="appApiEnabled" v-panel-show="activeSection === 'licence'" data-section="licence" role="tabpanel" id="sp-panel-licence" aria-labelledby="sp-tab-licence">
           <div class="col-12 col-md-6 pe-0 ps-0 ps-md-3">
             <div class="setting-group" id="licence">
               <div class="setting-group-body">
