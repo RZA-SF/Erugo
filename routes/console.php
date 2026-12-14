@@ -26,7 +26,11 @@ Schedule::job(sendExpiredWarningEmails::class)->hourly();
 // download. Once there are none left this only looks and stops.
 Schedule::job(ConvertZippedShares::class)->hourly();
 // Only calls erugo.app when a licence key is saved and a fetch is due.
-Schedule::job(refreshLicence::class)->hourly();
+// Not scheduled in web-only builds (APP_API_ENABLED=false) — the licence
+// is never used without the app API.
+if (env('APP_API_ENABLED', false)) {
+    Schedule::job(refreshLicence::class)->hourly();
+}
 //manually run jobs
 Artisan::command('clean-expired-shares', function () {
     cleanExpiredShares::dispatch();
