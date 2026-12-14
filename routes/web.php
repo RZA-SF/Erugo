@@ -59,6 +59,9 @@ if (! function_exists('getSettings')) {
         // first. Only a yes/no: the token itself never goes into the page.
         $indexedSettings['session_hint'] = hasUsableRefreshToken();
 
+        // Lets the frontend hide app-API-related UI when APP_API_ENABLED is off
+        $indexedSettings['app_api_enabled'] = (bool) env('APP_API_ENABLED', false);
+
         return $indexedSettings;
     }
 }
