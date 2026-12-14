@@ -40,6 +40,7 @@ import NotificationChannels from './NotificationChannels.vue'
 import AuthProviders from './AuthProviders.vue'
 import { vPanelShow } from './panelShow'
 import { useSectionTabs } from '../../composables/useSectionTabs'
+import { domData } from '../../domData'
 
 const { t } = useTranslate()
 
@@ -247,6 +248,8 @@ const label = (key) => t.value(`settings.system.${key}`)
 const field = (id) => ({ id, label: label(id), help: label(`${id}_description`) })
 const emailEvents = ['share_downloaded', 'share_expiry_warning', 'share_expired_warning', 'share_deletion_warning', 'share_deleted']
 
+const appApiEnabled = ref(domData().app_api_enabled || false)
+
 const sectionTabs = computed(() => [
   { key: 'general', icon: Settings, label: t.value('settings.system.general') },
   { key: 'shares', icon: Share2, label: t.value('settings.system.shares') },
@@ -255,7 +258,7 @@ const sectionTabs = computed(() => [
   { key: 'auth', icon: Fingerprint, label: t.value('settings.system.auth') },
   { key: 'notifications', icon: Bell, label: t.value('notification_channels.admin.tab') },
   { key: 'backups', icon: Database, label: t.value('settings.system.backups.title') },
-  { key: 'licence', icon: Key, label: t.value('settings.system.licence.title') }
+  ...(appApiEnabled.value ? [{ key: 'licence', icon: Key, label: t.value('settings.system.licence.title') }] : [])
 ])
 const { activeSection, selectSection } = useSectionTabs('system', sectionTabs)
 
@@ -788,7 +791,7 @@ const toggleClearSecret = (key) => {
           <DatabaseBackups ref="backupPanel" :active="activeSection === 'backups'" />
         </div>
 
-        <div class="sp-section" v-panel-show="activeSection === 'licence'" data-section="licence" role="tabpanel" id="sp-panel-licence" aria-labelledby="sp-tab-licence">
+        <div class="sp-section" v-if="appApiEnabled" v-panel-show="activeSection === 'licence'" data-section="licence" role="tabpanel" id="sp-panel-licence" aria-labelledby="sp-tab-licence">
           <SettingsGroup id="licence" :icon="Key" :title="label('licence.heading')" v-if="licenceStatus && licenceView">
             <template #help>
               <p>{{ label('licence.description') }}</p>

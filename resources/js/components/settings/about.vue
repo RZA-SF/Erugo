@@ -35,6 +35,7 @@ const toast = useToast()
 const version = ref('unknown')
 const systemInfo = ref(null)
 const loading = ref(true)
+const appApiEnabled = ref(false)
 
 // Diagnostics bundle. The password is only kept until the sheet has closed.
 const diagnosticsBusy = ref(false)
@@ -69,6 +70,7 @@ onBeforeUnmount(() => clearTimeout(diagnosticsClearTimer))
 onMounted(async () => {
   const data = domData()
   version.value = data.version || 'unknown'
+  appApiEnabled.value = data.app_api_enabled || false
 
   // Only fetch system info for admins
   if (store.isAdmin()) {
@@ -197,7 +199,7 @@ const OpenExternalLink = (url) => {
         </section>
 
         <!-- iOS companion app -->
-        <section class="sp-card about-companion">
+        <section class="sp-card about-companion" v-if="appApiEnabled">
           <div class="companion-top">
             <div class="companion-text">
               <div class="companion-eyebrow">
